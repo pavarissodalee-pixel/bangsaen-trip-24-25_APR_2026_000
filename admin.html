@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>จัดการเนื้อหา · Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700&family=Noto+Serif+Thai:wght@400;600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F5EFE0;
+    --sand2: #EDE4CC;
+    --ocean: #1B4D6E;
+    --ocean2: #2A6B96;
+    --ocean3: #4D9EC0;
+    --gold: #C9903A;
+    --gold2: #E8C17A;
+    --text: #1A1208;
+    --text2: #4A3F2F;
+    --text3: #8C7B60;
+    --white: #FDFAF3;
+    --danger: #C0503E;
+    --ok: #3E8C5C;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--sand);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    padding: 2rem 1rem 5rem;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--ocean);
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+  }
+  .sub { color: var(--text3); font-size: 0.85rem; margin-bottom: 2rem; }
+  .sub a { color: var(--ocean2); }
+
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid rgba(27,77,110,0.08);
+    margin-bottom: 1.5rem;
+  }
+  .card h2 {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 1.1rem;
+    color: var(--ocean);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text3);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.3rem;
+    margin-top: 0.9rem;
+  }
+  label:first-of-type { margin-top: 0; }
+  input[type=text], input[type=url], input[type=email], input[type=password], textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--sand2);
+    background: var(--sand);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  textarea { resize: vertical; min-height: 80px; font-family: 'Noto Serif Thai', serif; }
+  input:focus, textarea:focus { outline: 2px solid var(--ocean3); }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  .item-box {
+    border: 1px dashed var(--sand2);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 0.75rem;
+    position: relative;
+  }
+  .item-box .del-btn {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+  }
+
+  button {
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    border: none;
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .btn-add { background: var(--sky2, #D6EDF7); color: var(--ocean); }
+  .btn-del { background: rgba(192,80,62,0.12); color: var(--danger); padding: 0.3rem 0.7rem; font-size: 0.72rem; }
+  .btn-primary { background: var(--ocean); color: var(--white); font-size: 0.95rem; padding: 0.85rem 2rem; }
+  .btn-primary:hover { background: var(--ocean2); }
+  .btn-secondary { background: var(--sand2); color: var(--text2); }
+
+  .save-bar {
+    position: sticky;
+    bottom: 0;
+    background: var(--white);
+    border-top: 1px solid var(--sand2);
+    padding: 1rem 1.5rem;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.06);
+  }
+  #status { font-size: 0.82rem; color: var(--text3); }
+  #status.ok { color: var(--ok); }
+  #status.err { color: var(--danger); }
+
+  .gate {
+    max-width: 480px;
+    margin: 4rem auto;
+    text-align: center;
+  }
+  .gate .card { text-align: left; }
+  .hint { font-size: 0.75rem; color: var(--text3); line-height: 1.6; margin-top: 0.5rem; }
+  .hint a { color: var(--ocean2); }
+  #app { display: none; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<div id="gate" class="gate">
+  <h1>เข้าสู่หน้าจัดการเนื้อหา</h1>
+  <p class="sub">กรอกข้อมูล repository และ GitHub token เพื่อแก้ไขเว็บไซต์</p>
+  <div class="card">
+    <label>GitHub owner</label>
+    <input type="text" id="cfgOwner" value="pavarissodalee-pixel">
+    <label>Repository name</label>
+    <input type="text" id="cfgRepo" value="bangsaen-trip-24-25_APR_2026_000">
+    <label>Branch</label>
+    <input type="text" id="cfgBranch" value="main">
+    <label>GitHub Personal Access Token</label>
+    <input type="password" id="cfgToken" placeholder="ghp_xxxxxxxxxxxx">
+    <p class="hint">
+      สร้าง token ได้ที่ <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">github.com/settings/tokens</a>
+      (แบบ Fine-grained: จำกัดสิทธิ์ให้เข้าถึงเฉพาะ repo นี้ และให้สิทธิ์ Contents: Read and write)<br>
+      Token จะถูกเก็บไว้ใน browser นี้เท่านั้น (localStorage) ไม่ถูกส่งไปที่อื่นนอกจาก GitHub API โดยตรง — อย่าแชร์หน้านี้หรือ token ให้ผู้อื่น
+    </p>
+    <label style="margin-top:1.25rem;">
+      <button class="btn-primary" id="connectBtn" type="button" style="margin-top:0.5rem;">เชื่อมต่อและโหลดข้อมูล</button>
+    </label>
+    <p class="hint" id="gateError" style="color:var(--danger);"></p>
+  </div>
+</div>
+
+<div id="app">
+  <h1>จัดการเนื้อหาเว็บไซต์</h1>
+  <p class="sub">แก้ไขข้อมูลด้านล่างแล้วกด "บันทึกไปยัง GitHub" — เว็บไซต์หลักจะอัปเดตตามภายในไม่กี่นาที · <a href="index.html" target="_blank">ดูหน้าเว็บไซต์</a> · <button class="btn-secondary" id="disconnectBtn" type="button" style="padding:0.2rem 0.6rem;font-size:0.7rem;">ออกจากระบบ</button></p>
+
+  <div class="card">
+    <h2>ข้อมูลส่วนตัว</h2>
+    <div class="row2">
+      <div><label>ชื่อ-นามสกุล</label><input type="text" id="pName"></div>
+      <div><label>ตำแหน่ง / สายงาน</label><input type="text" id="pTitle"></div>
+    </div>
+    <label>ประโยคแนะนำตัวสั้น ๆ (แสดงหน้าแรก)</label>
+    <textarea id="pTagline"></textarea>
+    <div class="row2">
+      <div><label>อีเมล</label><input type="email" id="pEmail"></div>
+      <div><label>ที่อยู่ / จังหวัด</label><input type="text" id="pLocation"></div>
+    </div>
+    <label>ลิงก์รูปโปรไฟล์ (URL, เว้นว่างได้)</label>
+    <input type="url" id="pAvatar">
+
+    <label>โซเชียล / ลิงก์</label>
+    <div id="socialsBox"></div>
+    <button class="btn-add" type="button" id="addSocial" style="margin-top:0.75rem;">+ เพิ่มลิงก์</button>
+  </div>
+
+  <div class="card">
+    <h2>เกี่ยวกับผม (About)</h2>
+    <label>เนื้อหา</label>
+    <textarea id="aboutText" style="min-height:140px;"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>ประวัติการทำงาน</h2>
+    <div id="experienceBox"></div>
+    <button class="btn-add" type="button" id="addExperience" style="margin-top:0.75rem;">+ เพิ่มประวัติการทำงาน</button>
+  </div>
+
+  <div class="card">
+    <h2>งานอดิเรก</h2>
+    <div id="hobbiesBox"></div>
+    <button class="btn-add" type="button" id="addHobby" style="margin-top:0.75rem;">+ เพิ่มงานอดิเรก</button>
+  </div>
+
+  <div class="card">
+    <h2>ผลงาน (Portfolio)</h2>
+    <div id="projectsBox"></div>
+    <button class="btn-add" type="button" id="addProject" style="margin-top:0.75rem;">+ เพิ่มผลงาน</button>
+  </div>
+
+  <div class="save-bar">
+    <button class="btn-primary" id="saveBtn" type="button">บันทึกไปยัง GitHub</button>
+    <span id="status"></span>
+  </div>
+</div>
+
+</div>
+
+<script>
+const LS_KEY = 'portfolio_admin_config_v1';
+let sha = null;
+let data = null;
+
+function loadConfig() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch { return null; }
+}
+function saveConfig(cfg) { localStorage.setItem(LS_KEY, JSON.stringify(cfg)); }
+function clearConfig() { localStorage.removeItem(LS_KEY); }
+
+function apiBase(cfg) {
+  return `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/content.json`;
+}
+
+function b64EncodeUnicode(str) {
+  return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (_, p1) => String.fromCharCode('0x' + p1)));
+}
+function b64DecodeUnicode(str) {
+  return decodeURIComponent(atob(str).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+}
+
+async function fetchContent(cfg) {
+  const res = await fetch(`${apiBase(cfg)}?ref=${encodeURIComponent(cfg.branch)}`, {
+    headers: {
+      'Authorization': `Bearer ${cfg.token}`,
+      'Accept': 'application/vnd.github+json'
+    }
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`โหลดข้อมูลไม่สำเร็จ (${res.status}): ${body.slice(0, 200)}`);
+  }
+  const json = await res.json();
+  sha = json.sha;
+  return JSON.parse(b64DecodeUnicode(json.content.replace(/\n/g, '')));
+}
+
+async function saveContent(cfg, obj) {
+  const body = {
+    message: 'Update portfolio content via admin panel',
+    content: b64EncodeUnicode(JSON.stringify(obj, null, 2)),
+    branch: cfg.branch,
+    sha: sha
+  };
+  const res = await fetch(apiBase(cfg), {
+    method: 'PUT',
+    headers: {
+      'Authorization': `Bearer ${cfg.token}`,
+      'Accept': 'application/vnd.github+json'
+    },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) {
+    const errBody = await res.text();
+    throw new Error(`บันทึกไม่สำเร็จ (${res.status}): ${errBody.slice(0, 300)}`);
+  }
+  const json = await res.json();
+  sha = json.content.sha;
+}
+
+/* ---------- render forms ---------- */
+
+function renderSocials() {
+  const box = document.getElementById('socialsBox');
+  box.innerHTML = '';
+  (data.profile.socials || []).forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'item-box';
+    el.innerHTML = `
+      <button class="btn-del del-btn" type="button" data-i="${i}">ลบ</button>
+      <div class="row2">
+        <div><label>ชื่อลิงก์</label><input type="text" data-field="label" value="${escAttr(s.label)}"></div>
+        <div><label>URL</label><input type="url" data-field="url" value="${escAttr(s.url)}"></div>
+      </div>
+    `;
+    el.querySelector('.btn-del').addEventListener('click', () => {
+      data.profile.socials.splice(i, 1);
+      renderSocials();
+    });
+    el.querySelector('[data-field="label"]').addEventListener('input', e => s.label = e.target.value);
+    el.querySelector('[data-field="url"]').addEventListener('input', e => s.url = e.target.value);
+    box.appendChild(el);
+  });
+}
+
+function renderExperience() {
+  const box = document.getElementById('experienceBox');
+  box.innerHTML = '';
+  (data.experience || []).forEach((e, i) => {
+    const el = document.createElement('div');
+    el.className = 'item-box';
+    el.innerHTML = `
+      <button class="btn-del del-btn" type="button">ลบ</button>
+      <div class="row2">
+        <div><label>ช่วงเวลา</label><input type="text" data-field="period" value="${escAttr(e.period)}"></div>
+        <div><label>ตำแหน่ง</label><input type="text" data-field="role" value="${escAttr(e.role)}"></div>
+      </div>
+      <label>บริษัท / องค์กร</label>
+      <input type="text" data-field="org" value="${escAttr(e.org)}">
+      <label>รายละเอียด</label>
+      <textarea data-field="description">${escText(e.description)}</textarea>
+    `;
+    el.querySelector('.btn-del').addEventListener('click', () => {
+      data.experience.splice(i, 1);
+      renderExperience();
+    });
+    ['period','role','org','description'].forEach(f => {
+      el.querySelector(`[data-field="${f}"]`).addEventListener('input', ev => e[f] = ev.target.value);
+    });
+    box.appendChild(el);
+  });
+}
+
+function renderHobbies() {
+  const box = document.getElementById('hobbiesBox');
+  box.innerHTML = '';
+  (data.hobbies || []).forEach((h, i) => {
+    const el = document.createElement('div');
+    el.className = 'item-box';
+    el.innerHTML = `
+      <button class="btn-del del-btn" type="button">ลบ</button>
+      <div class="row2">
+        <div><label>ไอคอน (emoji)</label><input type="text" data-field="icon" value="${escAttr(h.icon)}"></div>
+        <div><label>ชื่องานอดิเรก</label><input type="text" data-field="title" value="${escAttr(h.title)}"></div>
+      </div>
+      <label>คำอธิบาย</label>
+      <textarea data-field="description">${escText(h.description)}</textarea>
+    `;
+    el.querySelector('.btn-del').addEventListener('click', () => {
+      data.hobbies.splice(i, 1);
+      renderHobbies();
+    });
+    ['icon','title','description'].forEach(f => {
+      el.querySelector(`[data-field="${f}"]`).addEventListener('input', ev => h[f] = ev.target.value);
+    });
+    box.appendChild(el);
+  });
+}
+
+function renderProjects() {
+  const box = document.getElementById('projectsBox');
+  box.innerHTML = '';
+  (data.projects || []).forEach((pr, i) => {
+    const el = document.createElement('div');
+    el.className = 'item-box';
+    el.innerHTML = `
+      <button class="btn-del del-btn" type="button">ลบ</button>
+      <label>ชื่อผลงาน</label>
+      <input type="text" data-field="title" value="${escAttr(pr.title)}">
+      <label>รายละเอียด</label>
+      <textarea data-field="description">${escText(pr.description)}</textarea>
+      <div class="row2">
+        <div><label>ลิงก์รูปภาพ (URL)</label><input type="url" data-field="image" value="${escAttr(pr.image)}"></div>
+        <div><label>ลิงก์ผลงาน (URL)</label><input type="url" data-field="link" value="${escAttr(pr.link)}"></div>
+      </div>
+      <label>แท็ก (คั่นด้วยจุลภาค ,)</label>
+      <input type="text" data-field="tags" value="${escAttr((pr.tags||[]).join(', '))}">
+    `;
+    el.querySelector('.btn-del').addEventListener('click', () => {
+      data.projects.splice(i, 1);
+      renderProjects();
+    });
+    ['title','description','image','link'].forEach(f => {
+      el.querySelector(`[data-field="${f}"]`).addEventListener('input', ev => pr[f] = ev.target.value);
+    });
+    el.querySelector('[data-field="tags"]').addEventListener('input', ev => {
+      pr.tags = ev.target.value.split(',').map(t => t.trim()).filter(Boolean);
+    });
+    box.appendChild(el);
+  });
+}
+
+function escAttr(v) {
+  const d = document.createElement('div');
+  d.textContent = v ?? '';
+  return d.innerHTML.replace(/"/g, '&quot;');
+}
+function escText(v) {
+  const d = document.createElement('div');
+  d.textContent = v ?? '';
+  return d.innerHTML;
+}
+
+function renderAll() {
+  document.getElementById('pName').value = data.profile.name || '';
+  document.getElementById('pTitle').value = data.profile.title || '';
+  document.getElementById('pTagline').value = data.profile.tagline || '';
+  document.getElementById('pEmail').value = data.profile.email || '';
+  document.getElementById('pLocation').value = data.profile.location || '';
+  document.getElementById('pAvatar').value = data.profile.avatar || '';
+  document.getElementById('aboutText').value = data.about || '';
+  renderSocials();
+  renderExperience();
+  renderHobbies();
+  renderProjects();
+}
+
+function bindTopFields() {
+  document.getElementById('pName').addEventListener('input', e => data.profile.name = e.target.value);
+  document.getElementById('pTitle').addEventListener('input', e => data.profile.title = e.target.value);
+  document.getElementById('pTagline').addEventListener('input', e => data.profile.tagline = e.target.value);
+  document.getElementById('pEmail').addEventListener('input', e => data.profile.email = e.target.value);
+  document.getElementById('pLocation').addEventListener('input', e => data.profile.location = e.target.value);
+  document.getElementById('pAvatar').addEventListener('input', e => data.profile.avatar = e.target.value);
+  document.getElementById('aboutText').addEventListener('input', e => data.about = e.target.value);
+
+  document.getElementById('addSocial').addEventListener('click', () => {
+    data.profile.socials = data.profile.socials || [];
+    data.profile.socials.push({ label: '', url: '' });
+    renderSocials();
+  });
+  document.getElementById('addExperience').addEventListener('click', () => {
+    data.experience = data.experience || [];
+    data.experience.unshift({ period: '', role: '', org: '', description: '' });
+    renderExperience();
+  });
+  document.getElementById('addHobby').addEventListener('click', () => {
+    data.hobbies = data.hobbies || [];
+    data.hobbies.push({ icon: '⭐', title: '', description: '' });
+    renderHobbies();
+  });
+  document.getElementById('addProject').addEventListener('click', () => {
+    data.projects = data.projects || [];
+    data.projects.unshift({ title: '', description: '', image: '', link: '', tags: [] });
+    renderProjects();
+  });
+}
+
+function setStatus(msg, cls) {
+  const el = document.getElementById('status');
+  el.textContent = msg;
+  el.className = cls || '';
+}
+
+async function init() {
+  const cfg = loadConfig();
+  if (!cfg) return;
+  document.getElementById('cfgOwner').value = cfg.owner;
+  document.getElementById('cfgRepo').value = cfg.repo;
+  document.getElementById('cfgBranch').value = cfg.branch;
+  await connect(cfg, true);
+}
+
+async function connect(cfg, silent) {
+  const errEl = document.getElementById('gateError');
+  errEl.textContent = '';
+  try {
+    data = await fetchContent(cfg);
+    data.profile = data.profile || {};
+    saveConfig(cfg);
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    renderAll();
+    bindTopFields();
+  } catch (err) {
+    if (!silent) errEl.textContent = err.message;
+    else clearConfig();
+    console.error(err);
+  }
+}
+
+document.getElementById('connectBtn').addEventListener('click', () => {
+  const cfg = {
+    owner: document.getElementById('cfgOwner').value.trim(),
+    repo: document.getElementById('cfgRepo').value.trim(),
+    branch: document.getElementById('cfgBranch').value.trim() || 'main',
+    token: document.getElementById('cfgToken').value.trim()
+  };
+  if (!cfg.owner || !cfg.repo || !cfg.token) {
+    document.getElementById('gateError').textContent = 'กรุณากรอกข้อมูลให้ครบ';
+    return;
+  }
+  connect(cfg, false);
+});
+
+document.getElementById('disconnectBtn').addEventListener('click', () => {
+  clearConfig();
+  location.reload();
+});
+
+document.getElementById('saveBtn').addEventListener('click', async () => {
+  const cfg = loadConfig();
+  if (!cfg) return;
+  setStatus('กำลังบันทึก…');
+  try {
+    await saveContent(cfg, data);
+    setStatus('บันทึกสำเร็จ ✓ เว็บไซต์จะอัปเดตในไม่ช้า', 'ok');
+  } catch (err) {
+    setStatus(err.message, 'err');
+    console.error(err);
+  }
+});
+
+init();
+</script>
+
+</body>
+</html>

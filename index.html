@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>บางแสน · ทริปครอบครัว · เม.ย. 69</title>
+<title>Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Thai:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -108,6 +108,23 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
+  .hero-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    background: var(--ocean2);
+    border: 3px solid rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--white);
+    overflow: hidden;
+  }
+  .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
   .hero-eyebrow {
     font-family: 'DM Sans', sans-serif;
     font-size: 0.75rem;
@@ -120,15 +137,10 @@
 
   .hero-title {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(3rem, 10vw, 7rem);
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
     color: var(--white);
     line-height: 1.05;
-    margin-bottom: 0.5rem;
-  }
-
-  .hero-title em {
-    font-style: italic;
-    color: var(--gold2);
+    margin-bottom: 0.75rem;
   }
 
   .hero-subtitle {
@@ -138,6 +150,9 @@
     font-weight: 300;
     margin-bottom: 2.5rem;
     letter-spacing: 0.05em;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .hero-pills {
@@ -155,7 +170,10 @@
     font-size: 0.8rem;
     letter-spacing: 0.05em;
     backdrop-filter: blur(4px);
+    text-decoration: none;
+    transition: background 0.2s ease;
   }
+  .pill:hover { background: rgba(255,255,255,0.2); }
 
   .scroll-hint {
     position: absolute;
@@ -222,67 +240,15 @@
     line-height: 1.2;
   }
 
-  /* ===== OVERVIEW CARDS ===== */
-  .overview-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 1rem;
-    margin-bottom: 3rem;
-  }
-
-  .stat-card {
-    background: var(--white);
-    border-radius: 16px;
-    padding: 1.5rem 1.25rem;
-    text-align: center;
-    border: 1px solid rgba(27,77,110,0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  .stat-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(27,77,110,0.1);
-  }
-  .stat-icon { font-size: 2rem; margin-bottom: 0.5rem; }
-  .stat-value {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
-    color: var(--ocean);
-    font-weight: 700;
-  }
-  .stat-label {
-    font-size: 0.75rem;
-    color: var(--text3);
-    margin-top: 0.25rem;
+  .about-text {
     font-family: 'Noto Serif Thai', serif;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text2);
+    white-space: pre-line;
   }
 
-  /* ===== TIMELINE ===== */
-  .day-block {
-    margin-bottom: 4rem;
-  }
-
-  .day-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: var(--ocean);
-    color: var(--white);
-    padding: 0.5rem 1.2rem 0.5rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    margin-bottom: 1.75rem;
-  }
-  .day-num {
-    background: var(--gold);
-    color: var(--white);
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
-
+  /* ===== TIMELINE (Experience) ===== */
   .timeline {
     position: relative;
     padding-left: 2.5rem;
@@ -298,7 +264,7 @@
 
   .tl-item {
     position: relative;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
     animation: slideIn 0.5s ease both;
   }
 
@@ -317,14 +283,11 @@
     box-shadow: 0 0 0 2px var(--ocean3);
     background: var(--ocean3);
   }
-  .tl-dot.food { background: var(--gold); box-shadow: 0 0 0 2px var(--gold2); }
-  .tl-dot.stay { background: var(--coral); box-shadow: 0 0 0 2px var(--coral2); }
-  .tl-dot.option { background: var(--sky); box-shadow: 0 0 0 2px var(--sky2); }
 
   .tl-card {
     background: var(--white);
     border-radius: 14px;
-    padding: 1rem 1.25rem;
+    padding: 1.25rem 1.5rem;
     border: 1px solid rgba(27,77,110,0.07);
     transition: transform 0.2s ease;
   }
@@ -335,217 +298,152 @@
     font-weight: 500;
     letter-spacing: 0.1em;
     color: var(--text3);
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
   }
 
   .tl-title {
     font-family: 'Noto Serif Thai', serif;
-    font-size: 0.95rem;
+    font-size: 1.05rem;
     font-weight: 600;
     color: var(--text);
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .tl-org {
+    font-size: 0.85rem;
+    color: var(--ocean2);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
   }
 
   .tl-note {
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     color: var(--text3);
-    line-height: 1.5;
+    line-height: 1.6;
   }
 
-  .badge {
-    display: inline-block;
-    font-size: 0.65rem;
+  /* ===== HOBBIES ===== */
+  .hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .hobby-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem;
+    border: 1px solid rgba(27,77,110,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hobby-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(27,77,110,0.1);
+  }
+  .hobby-icon { font-size: 2.2rem; margin-bottom: 0.75rem; }
+  .hobby-title {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 1.05rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    margin-right: 0.4rem;
-    text-transform: uppercase;
+    color: var(--ocean);
+    margin-bottom: 0.4rem;
   }
-  .badge-a { background: var(--sky2); color: var(--ocean); }
-  .badge-b { background: #F9E4F0; color: #8B3A6E; }
-  .badge-food { background: #FDF0D8; color: var(--gold); }
+  .hobby-desc { font-size: 0.85rem; color: var(--text3); line-height: 1.6; }
 
-  /* ===== MAP SECTION ===== */
-  .map-section {
+  /* ===== PROJECTS ===== */
+  .projects-section {
     background: var(--ocean);
     padding: 5rem 1.5rem;
   }
+  .projects-inner { max-width: 900px; margin: 0 auto; }
+  .projects-section .section-label { color: var(--sky); }
+  .projects-section .section-label::after { background: var(--sky); }
+  .projects-section .section-title { color: var(--white); }
 
-  .map-inner {
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  .map-section .section-label { color: var(--sky); }
-  .map-section .section-label::after { background: var(--sky); }
-  .map-section .section-title { color: var(--white); }
-
-  .places-grid {
+  .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
   }
 
-  .place-card {
+  .project-card {
     background: rgba(255,255,255,0.07);
     border: 1px solid rgba(255,255,255,0.12);
     border-radius: 16px;
-    padding: 1.25rem;
+    overflow: hidden;
     transition: background 0.3s ease, transform 0.3s ease;
     text-decoration: none;
     display: block;
     color: inherit;
-    cursor: pointer;
   }
-  .place-card:hover {
+  .project-card:hover {
     background: rgba(255,255,255,0.13);
     transform: translateY(-3px);
   }
 
-  .place-day {
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--sky);
-    margin-bottom: 0.5rem;
+  .project-image {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: rgba(255,255,255,0.08);
+    object-fit: cover;
+    display: block;
   }
 
-  .place-name {
+  .project-body { padding: 1.25rem; }
+
+  .project-name {
     font-family: 'Noto Serif Thai', serif;
-    font-size: 0.95rem;
+    font-size: 1.05rem;
     font-weight: 600;
     color: var(--white);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.5rem;
     line-height: 1.4;
   }
 
-  .place-meta {
-    font-size: 0.75rem;
-    color: rgba(168,213,232,0.8);
-    line-height: 1.5;
+  .project-desc {
+    font-size: 0.82rem;
+    color: rgba(168,213,232,0.85);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
   }
 
-  .place-rating {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-tag {
+    font-size: 0.68rem;
     background: rgba(201,144,58,0.2);
     border: 1px solid rgba(201,144,58,0.3);
     color: var(--gold2);
-    font-size: 0.7rem;
     padding: 0.2rem 0.6rem;
     border-radius: 999px;
-    margin-top: 0.6rem;
   }
 
-  .map-open-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-top: 2rem;
-    background: var(--gold);
-    color: var(--white);
-    border: none;
-    padding: 0.85rem 2rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background 0.2s ease, transform 0.2s ease;
-    font-family: 'DM Sans', sans-serif;
-  }
-  .map-open-btn:hover {
-    background: var(--gold2);
-    transform: scale(1.03);
-    color: var(--ocean);
-  }
-
-  /* ===== ROUTE TABLE ===== */
-  .route-section {
-    background: var(--white);
-  }
-
-  .route-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-  }
-
-  .route-table th {
-    text-align: left;
-    padding: 0.75rem 1rem;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text3);
-    border-bottom: 2px solid var(--sand2);
-  }
-
-  .route-table td {
-    padding: 1rem 1rem;
-    border-bottom: 1px solid var(--sand2);
-    vertical-align: middle;
-    color: var(--text2);
-    font-family: 'Noto Serif Thai', serif;
-  }
-
-  .route-table tr:last-child td { border-bottom: none; }
-
-  .route-table tr:hover td { background: var(--sand); }
-
-  .dist-badge {
-    background: var(--sky2);
-    color: var(--ocean);
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .time-badge {
-    background: #FDF0D8;
-    color: var(--gold);
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .arrow-icon { color: var(--ocean3); font-size: 1rem; }
-
-  /* ===== TIPS ===== */
-  .tips-grid {
+  /* ===== CONTACT ===== */
+  .contact-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem;
   }
-
-  .tip-card {
+  .contact-card {
     background: var(--white);
     border-radius: 14px;
     padding: 1.25rem;
     border-left: 3px solid var(--ocean3);
+    text-decoration: none;
+    display: block;
+    color: inherit;
     transition: transform 0.2s ease;
   }
-  .tip-card:hover { transform: translateY(-2px); }
-  .tip-card.warn { border-left-color: var(--coral); }
-  .tip-card.gold { border-left-color: var(--gold); }
-
-  .tip-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
-  .tip-title {
+  .contact-card:hover { transform: translateY(-2px); }
+  .contact-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .contact-label {
     font-weight: 600;
     font-size: 0.85rem;
     color: var(--text);
     margin-bottom: 0.35rem;
     font-family: 'Noto Serif Thai', serif;
   }
-  .tip-text { font-size: 0.78rem; color: var(--text3); line-height: 1.6; }
+  .contact-value { font-size: 0.78rem; color: var(--text3); line-height: 1.6; word-break: break-word; }
 
   /* ===== FOOTER ===== */
   footer {
@@ -556,22 +454,15 @@
     font-size: 0.8rem;
     letter-spacing: 0.05em;
   }
-
   footer strong { color: var(--white); }
+  footer a { color: rgba(168,213,232,0.9); }
 
   /* ===== DIVIDER ===== */
-  .wave-divider {
-    background: var(--sand);
-    line-height: 0;
-  }
-  .wave-divider.flip { background: var(--white); }
-  .wave-divider svg { display: block; }
+  .wave-divider { line-height: 0; }
+  .wave-divider svg { display: block; width: 100%; }
 
-  /* Mobile */
   @media (max-width: 600px) {
-    .overview-grid { grid-template-columns: repeat(2, 1fr); }
-    .route-table { font-size: 0.8rem; }
-    .route-table th, .route-table td { padding: 0.6rem 0.5rem; }
+    .hobbies-grid { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -581,14 +472,11 @@
 <section class="hero">
   <div class="stars" id="stars"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Family Trip · April 2026</div>
-    <h1 class="hero-title">บาง<em>แสน</em></h1>
-    <p class="hero-subtitle">สองวันริมทะเล · ครอบครัวสุขใจ</p>
-    <div class="hero-pills">
-      <span class="pill">📅 24–25 เมษายน</span>
-      <span class="pill">📍 ชลบุรี</span>
-      <span class="pill">🏊 Mojinei Pool Villa</span>
-    </div>
+    <div class="hero-avatar" id="heroAvatar">?</div>
+    <div class="hero-eyebrow">Portfolio</div>
+    <h1 class="hero-title" id="heroName">กำลังโหลด…</h1>
+    <p class="hero-subtitle" id="heroTagline"></p>
+    <div class="hero-pills" id="heroPills"></div>
   </div>
   <div class="scroll-hint">
     <span>เลื่อนดู</span>
@@ -600,550 +488,62 @@
   </div>
 </section>
 
-<!-- OVERVIEW -->
+<!-- ABOUT -->
 <section class="section">
-  <div class="section-label">ภาพรวม</div>
-  <h2 class="section-title">ทริปนี้มีอะไรบ้าง</h2>
-
-  <div class="overview-grid">
-    <div class="stat-card">
-      <div class="stat-icon">🌊</div>
-      <div class="stat-value">2</div>
-      <div class="stat-label">วัน / คืน</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">📍</div>
-      <div class="stat-value">6</div>
-      <div class="stat-label">จุดเที่ยว</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">🚗</div>
-      <div class="stat-value">~85</div>
-      <div class="stat-label">กม. Day 2</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">🎉</div>
-      <div class="stat-value">Songkran</div>
-      <div class="stat-label">ช่วง Holiday</div>
-    </div>
-  </div>
+  <div class="section-label">แนะนำตัว</div>
+  <h2 class="section-title">เกี่ยวกับผม</h2>
+  <p class="about-text" id="aboutText"></p>
 </section>
 
-<!-- DAY 1 -->
-<section class="section" style="padding-top: 0;">
-  <div class="day-block">
-    <div class="day-tag"><span class="day-num">1</span> วันศุกร์ 24 เม.ย. — เดินทางถึง + เช็คอิน</div>
-
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-time">ก่อน 11:00</div>
-          <div class="tl-title">เที่ยวเบา ๆ แถวบางแสน</div>
-          <div class="tl-note">พักผ่อน + สำรวจบรรยากาศก่อนเช็คอิน</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot food"></div>
-        <div class="tl-card">
-          <div class="tl-time">11:00 – 12:00</div>
-          <div class="tl-title">มื้อกลางวัน · ตามสะดวก</div>
-          <div class="tl-note">ทานตามใจชอบแถวบางแสน</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-time">12:15 – 14:00</div>
-          <div class="tl-title">อาคารวาเรียม มหาวิทยาลัยบูรพา</div>
-          <div class="tl-note">⭐ 4.6 · เปิด อ.–อา. 09:00–16:30 · ไทย 80฿ / ต่างชาติ 220฿</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot stay"></div>
-        <div class="tl-card">
-          <div class="tl-time">14:00</div>
-          <div class="tl-title">เช็คอิน Mojinei Pool Villa</div>
-          <div class="tl-note">⭐ 4.6 · Pool villa · สระน้ำเกลือ · ใกล้หาด</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-time">15:00 – 18:00</div>
-          <div class="tl-title">พักผ่อน · เล่นสระในวิลล่า</div>
-          <div class="tl-note">เวลาของครอบครัว 🏊</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot food"></div>
-        <div class="tl-card">
-          <div class="tl-time">18:30</div>
-          <div class="tl-title">มื้อเย็น</div>
-          <div class="tl-note">ซื้อกลับหรือทานร้านใกล้หาดบางแสน</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot stay"></div>
-        <div class="tl-card">
-          <div class="tl-time">กลางคืน</div>
-          <div class="tl-title">พักผ่อนตามอัธยาศัย</div>
-          <div class="tl-note">ที่วิลล่า 🌙</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DAY 2 -->
-  <div class="day-block">
-    <div class="day-tag"><span class="day-num">2</span> วันเสาร์ 25 เม.ย. — วันเที่ยวหลัก</div>
-
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-time">08:00</div>
-          <div class="tl-title">ออกจากที่พัก</div>
-          <div class="tl-note">มุ่งหน้าสวนสัตว์เปิดเขาเขียว ~30 นาที</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-time">09:00 – 12:30</div>
-          <div class="tl-title">สวนสัตว์เปิดเขาเขียว</div>
-          <div class="tl-note">⭐ 4.4 · เปิดทุกวัน 08:00–17:00 · แนะนำเช่ารถกอล์ฟ</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-time">12:00 – 12:30</div>
-          <div class="tl-title">ผ่านอ่างเก็บน้ำบางพระ</div>
-          <div class="tl-note">⭐ 4.4 · แวะชมวิวระหว่างทาง</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-time">12:30 – 13:00</div>
-          <div class="tl-title">เกาะลอย ศรีราชา</div>
-          <div class="tl-note">⭐ 4.5 · เปิด 06:00–22:00 · ทิวทัศน์ทะเล + วัดจีน</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot food"></div>
-        <div class="tl-card">
-          <div class="tl-time">13:00 – 14:00</div>
-          <div class="tl-title">มื้อกลางวัน · ร้านไก่อบโอ่งลุงกด</div>
-          <div class="tl-note">⭐ 4.2 · เปิดทุกวัน 08:00–17:00 · ไก่อบโอ่งเด็ด แถวบางพระ ศรีราชา 🍗</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot option"></div>
-        <div class="tl-card">
-          <div class="tl-time">14:30 – 16:30</div>
-          <div class="tl-title"><span class="badge badge-a">Option A</span>Space Inspirium</div>
-          <div class="tl-note">⭐ 4.5 · พิพิธภัณฑ์อวกาศ · ผู้ใหญ่ 50฿ เด็ก 20฿ · เหมาะเด็กมาก</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot option"></div>
-        <div class="tl-card">
-          <div class="tl-time">16:00 – 18:00</div>
-          <div class="tl-title"><span class="badge badge-b">Option B</span>นั่งหาด / คาเฟ่ริมทะเล</div>
-          <div class="tl-note">กลับบางแสน 14:30–15:30 → ชิลริมทะเล ถ้าพลังเด็กหมดแล้ว</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot food"></div>
-        <div class="tl-card">
-          <div class="tl-time">18:30</div>
-          <div class="tl-title">มื้อเย็น · ครัวบ้านเรา</div>
-          <div class="tl-note">ทานที่ร้าน + สั่งซื้อกลับมาทานที่บ้านพักด้วยบางส่วน 🍽️</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MEDIA SECTION -->
+<!-- EXPERIENCE -->
 <section class="section" style="padding-top:0;">
-  <div class="section-label">ดูก่อนไป</div>
-  <h2 class="section-title">รูป & คลิปสถานที่</h2>
-
-  <!-- อาคารวาเรียม -->
-  <div class="media-block">
-    <div class="media-block-header">
-      <span class="media-day-tag">Day 1</span>
-      <h3 class="media-title">🐟 อาคารวาเรียม มหาวิทยาลัยบูรพา</h3>
-    </div>
-    <div class="media-grid">
-      <div class="media-photo">
-        <img src="https://lh3.googleusercontent.com/places/ANXAkqEqzo-hyjjXZFTS_520UjAqdlwncZoOAEBPiLq_AR0FI2dSoFPv3Ejcchx8ek2BHrwXvsUq_jEXVXwSxqPOTtLbXdxHvfhrIwk=s800-w800-h600" alt="อาคารวาเรียม" loading="lazy">
-      </div>
-      <div class="media-photo">
-        <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMeJ_AnT54Ll-MqDNzseLLlA1qZ1WHbm2FetD1XVtXE-nqgXBaELl6orG1pYl1jXC464VbqPpXEMPpLbHwZQrQw6Rv7sR8a0flMg2BK7eTORchLcFsPpgmsZm01WP6Boh70Yav2BMdBnTKEUQ=s800-w800-h600" alt="อาคารวาเรียม" loading="lazy">
-      </div>
-    </div>
-  </div>
-
-  <!-- Mojinei Pool Villa -->
-  <div class="media-block">
-    <div class="media-block-header">
-      <span class="media-day-tag">Day 1 · ที่พัก</span>
-      <h3 class="media-title">🏊 Mojinei Pool Villa</h3>
-    </div>
-    <div class="media-grid">
-      <div class="media-photo">
-        <img src="https://lh3.googleusercontent.com/places/ANXAkqE2VE8pLLCxM-W0gCbpRYx5B6YDCDAhaLYZmDUd7sXq2YoJX-N1LXdLkluiwOuG0eGtLWzv3WTXWOYeK11WaaFt_mER92PmtKc=s800-w800-h600" alt="Mojinei Pool Villa" loading="lazy">
-      </div>
-      <div class="media-photo">
-        <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPNC64G6AJOjLz6i9w-MBIj1VWypB-PhluopL35wvOEvAFPboV_AJNfO4r0AZEiYEkb9eizthRq2vDooc1kkJ8HCp1IN_0zIWbjCzBP_38JyPpvouCAKCkLpGZ8PgvyueMmmfsv-H8fbHqZzsycx0br=s800-w800-h600" alt="Mojinei Pool Villa" loading="lazy">
-      </div>
-    </div>
-  </div>
-
-  <!-- หาดบางแสน -->
-  <div class="media-block">
-    <div class="media-block-header">
-      <span class="media-day-tag">Day 1 · บรรยากาศ</span>
-      <h3 class="media-title">🌊 ชายหาดบางแสน</h3>
-    </div>
-    <div class="media-grid">
-      <div class="media-photo">
-        <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNIqNJIQtGXjXnlUFBzk4UJyTzMiYNfaQrLtSzVDf0dNI-cWs7yQQKcLbJuDX1I3X1eI1QUKJK6UdeCyDCkEH80vQ3RqLvJ9Nt8ZtNT3GQMJ2fP0d5V1QEVkQp8z8eqCvHJ3bR5CQKJ1bE=s800-w800-h600" alt="ชายหาดบางแสน" loading="lazy"
-          onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/place-photos/AJRVUZOh7-NOz5Gyanb-Y8_wETmBVHzo9hGvdJoVyPjM3y_RtGpe0vWCH1J5_Z-AYiDi_SjX79pRBMr9aQyErxNEot1wcxJQcWnhjbDBfPSkhaLK9zjqV7ocle_MzuJcbfKOgFLkH4xOIIHidbok_w=s800-w800-h600'">
-      </div>
-      <div class="media-photo">
-        <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZNjwGMRRqnMPf-W6lUb5VNiMEkTaRUwsUUQpksmRJkG3PQ3TL0kNPaHCJMFHlU4oqiZFNfAKwWtBUcCBo16OFcXABo3N3M7w8B3GbsB7RH3ZB8Rm8rCQqU0w8Q2UlzRk-NHKGG1IqVxVS7XQ=s800-w800-h600" alt="ชายหาดบางแสน" loading="lazy"
-          onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/place-photos/AJRVUZPcHl58NFC0yVz0zma-rwVm3ub5gNRUU2eh3FvjLlRYSb1jkyWBQRIxFsg-fClOhXxHUoi0IRtdtW_bVNk8Bb4j5IYcgk76HrP_u7GVwFE07Q9Ar81zgrO0nWsFJEVt07cDGb3vEXC_pSobKhg=s800-w800-h600'">
-      </div>
-    </div>
-  </div>
-
-  <!-- สวนสัตว์เขาเขียว -->
-  <div class="media-block">
-    <div class="media-block-header">
-      <span class="media-day-tag">Day 2</span>
-      <h3 class="media-title">🦒 สวนสัตว์เปิดเขาเขียว</h3>
-    </div>
-    <div class="media-grid">
-      <div class="media-photo">
-        <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMvEWjV75iFDje36jm_V-Vs58WyKsiHjIJXRf70wdzdCSR2KN7dXhkt8mVQFO_lIX3jwfgdtC6CCmgcq_BqPW9AeD0ZkSMS06oGOL9se4RwQp4cCOUab-OuLpZ9OtxRUg1mnHstfmTGun99h92xrTFk=s800-w800-h600" alt="สวนสัตว์เขาเขียว" loading="lazy">
-      </div>
-      <div class="media-photo">
-        <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMing6aq-121JhKAdOL1FKcTvNFLMOm4LBhan8wKSLbYc801juJJX3XuRDKy1QuKqE41TVvoBf174E84APys3gJuGkssEw7Iktbs8eK9-0UvUnKZCNN2VzIFgkS_-S4za5hGLnvRk58CXyBCw=s800-w800-h600" alt="สวนสัตว์เขาเขียว" loading="lazy">
-      </div>
-    </div>
-  </div>
-
-  <!-- ไก่อบโอ่งลุงกด -->
-  <div class="media-block">
-    <div class="media-block-header">
-      <span class="media-day-tag">Day 2 · มื้อกลางวัน</span>
-      <h3 class="media-title">🍗 ร้านไก่อบโอ่งลุงกด (Kai Op Ong Restaurant)</h3>
-    </div>
-    <div class="media-grid">
-      <div class="media-photo">
-        <img src="https://maps.googleapis.com/maps/api/streetview?size=800x600&location=13.2048372,101.0173102&fov=90&heading=0&pitch=0&key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFmBWY" alt="ร้านไก่อบโอ่งลุงกด" loading="lazy"
-          onerror="this.onerror=null;this.parentElement.innerHTML='<div style=\'width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;background:var(--sand2);padding:1.5rem;text-align:center\'><div style=\'font-size:3rem\'>🍗</div><div style=\'font-family:Noto Serif Thai,serif;font-size:0.9rem;font-weight:600;color:var(--ocean)\'>ร้านไก่อบโอ่งลุงกด</div><div style=\'font-size:0.75rem;color:var(--text3)\'>68 ม.12 ต.บางพระ ศรีราชา ชลบุรี</div></div>'">
-      </div>
-      <div class="media-photo" style="background:var(--sand2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.75rem;padding:1.5rem;text-align:center;">
-        <div style="font-size:2.5rem;">🍗</div>
-        <div style="font-family:'Noto Serif Thai',serif;font-size:0.9rem;font-weight:600;color:var(--ocean);">ไก่อบโอ่งต้นตำรับ-ลุงกด</div>
-        <div style="font-size:0.75rem;color:var(--text3);line-height:1.7;">⭐ 4.2 · 1,994 รีวิว<br>เปิดทุกวัน 08:00–17:00<br>68 ม.12 ต.บางพระ ศรีราชา ชลบุรี<br>📞 087-109-3565</div>
-        <a href="https://maps.google.com/?cid=ChIJ0wJwyoXJAjEREWy5fnG5k68" target="_blank" style="font-size:0.78rem;background:var(--ocean);color:var(--white);padding:0.4rem 1rem;border-radius:999px;text-decoration:none;margin-top:0.25rem;">📍 เปิด Google Maps</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- เกาะลอย + Space Inspirium -->
-  <div class="media-block">
-    <div class="media-block-header">
-      <span class="media-day-tag">Day 2</span>
-      <h3 class="media-title">🏯 เกาะลอย ศรีราชา</h3>
-    </div>
-    <div class="media-grid">
-      <div class="media-photo">
-        <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZORZC8NsGsFHST-fYQhNqqm2-mOQR9oZroHfSXDsVgIHSKv1kdvtXEXvFE6WTQI5DTi3nzbIVy5eI51ppi3hBr65_vnstexgevi3eLhqdlAjsdz1LjfiQjpyptzr41NHXQ_HIR0s25XhshnM9s=s800-w800-h600" alt="เกาะลอย" loading="lazy">
-      </div>
-      <div class="media-photo">
-        <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZN93SRSUonuoDnWTcdb0DxJHqScqEg3xDU0GdHpv_UiHIAXGBdtiY2mHfvDnyq4wVy6rxZEXM09EPm2oqGVg6lKDDw3HiEO39Wqu93N42AK6Csm3il2AkTrCh-0xbH3uqEB_XLjzfCQmB9AOQ=s800-w800-h600" alt="เกาะลอย" loading="lazy">
-      </div>
-    </div>
-  </div>
-
-  <div class="media-block">
-    <div class="media-block-header">
-      <span class="media-day-tag">Day 2 · Option A</span>
-      <h3 class="media-title">🚀 Space Inspirium</h3>
-    </div>
-    <div class="media-grid">
-      <div class="media-photo">
-        <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZOHDugybCcp6ynQIA9yer69tU9VLiAwJ-iY6VchD4tCR3s5jDt33WL7xubbv5B_XckBnvdvJKFdgHzAl3A0BQ6xXjUgBepjm-h07zrIetg5TcByg-YpraEC5rslqeugfZWfMwgzKATKkL5zEfY=s800-w800-h600" alt="Space Inspirium" loading="lazy">
-      </div>
-      <div class="media-photo">
-        <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMxAcU6UAJozTW1Uhm57_nPDlMBUw5TuOvcBJB5A9jK3WMKF51vzQ6gQ5aCnLSnC952b2CO3ZK5QCUh-tWKDCDUj0RVsomHIMWWfaqvyvz2DBnvb1oYf3TTQD_54hVIBdkiZ_fsBC4LWGwx7Yg=s800-w800-h600" alt="Space Inspirium" loading="lazy">
-      </div>
-    </div>
-  </div>
-
+  <div class="section-label">ประวัติการทำงาน</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="timeline" id="experienceList"></div>
 </section>
 
-<style>
-.media-block {
-  margin-bottom: 3rem;
-  padding-bottom: 2.5rem;
-  border-bottom: 1px solid var(--sand2);
-}
-.media-block:last-child { border-bottom: none; }
-
-.media-block-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
-}
-.media-day-tag {
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  background: var(--ocean);
-  color: var(--white);
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-}
-.media-title {
-  font-family: 'Noto Serif Thai', serif;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--ocean);
-}
-.media-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
-}
-.media-photo {
-  border-radius: 14px;
-  overflow: hidden;
-  aspect-ratio: 4/3;
-  background: var(--sand2);
-}
-.media-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
-}
-.media-photo:hover img { transform: scale(1.04); }
-
-.tiktok-wrap { display: none; }
-</style>
-
 <!-- DIVIDER -->
-<div style="background:var(--sand); line-height:0;">
-<svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;">
-  <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#1B4D6E"/>
-</svg>
+<div class="wave-divider" style="background:var(--sand);">
+<svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#1B4D6E"/></svg>
 </div>
 
-<!-- MAP / PLACES -->
-<section class="map-section">
-  <div class="map-inner">
-    <div class="section-label">สถานที่</div>
-    <h2 class="section-title">จุดเที่ยวทั้งหมด</h2>
+<!-- HOBBIES -->
+<section class="projects-section" style="background:var(--ocean);">
+  <div class="projects-inner">
+    <div class="section-label">งานอดิเรก</div>
+    <h2 class="section-title">Hobbies</h2>
+    <div class="hobbies-grid" id="hobbiesList"></div>
+  </div>
+</section>
 
-    <div class="places-grid">
-      <a href="https://maps.google.com/?cid=9285980720341226712" target="_blank" class="place-card">
-        <div class="place-day">Day 1 · 11:15</div>
-        <div class="place-name">อาคารวาเรียม<br>มหาวิทยาลัยบูรพา</div>
-        <div class="place-meta">บางแสน ชลบุรี<br>เปิด อ.–อา. 09:00–16:30</div>
-        <div class="place-rating">⭐ 4.6 · 12,378 รีวิว</div>
-      </a>
-
-      <a href="https://maps.google.com/?cid=16984685682533254806" target="_blank" class="place-card">
-        <div class="place-day">Day 1 · ที่พัก</div>
-        <div class="place-name">Mojinei Pool Villa<br>บางแสน</div>
-        <div class="place-meta">เช็คอิน 14:00<br>สระน้ำเกลือ · ใกล้หาด</div>
-        <div class="place-rating">⭐ 4.6 · 22 รีวิว</div>
-      </a>
-
-      <a href="https://maps.google.com/?cid=11981486391532339390" target="_blank" class="place-card">
-        <div class="place-day">Day 2 · 09:00</div>
-        <div class="place-name">สวนสัตว์เปิด<br>เขาเขียว</div>
-        <div class="place-meta">ศรีราชา ชลบุรี<br>เปิดทุกวัน 08:00–17:00</div>
-        <div class="place-rating">⭐ 4.4 · 23,829 รีวิว</div>
-      </a>
-
-      <a href="https://maps.google.com/?cid=14235774727920157927" target="_blank" class="place-card">
-        <div class="place-day">Day 2 · 12:00</div>
-        <div class="place-name">อ่างเก็บน้ำบางพระ</div>
-        <div class="place-meta">ระหว่างทาง<br>แวะชมวิวแบบ drive-by</div>
-        <div class="place-rating">⭐ 4.4 · 818 รีวิว</div>
-      </a>
-
-      <a href="https://maps.google.com/?cid=9722465983396226290" target="_blank" class="place-card">
-        <div class="place-day">Day 2 · 12:30</div>
-        <div class="place-name">เกาะลอย ศรีราชา</div>
-        <div class="place-meta">ศรีราชา ชลบุรี<br>เปิดทุกวัน 06:00–22:00</div>
-        <div class="place-rating">⭐ 4.5 · 2,679 รีวิว</div>
-      </a>
-
-      <a href="https://maps.google.com/?cid=12074654786502382211" target="_blank" class="place-card">
-        <div class="place-day">Day 2 · 14:30 (Option A)</div>
-        <div class="place-name">Space Inspirium</div>
-        <div class="place-meta">ศรีราชา ชลบุรี<br>อ.–ศ. 09:00–16:00 · ส.–อา. 09:00–17:00</div>
-        <div class="place-rating">⭐ 4.5 · 2,744 รีวิว</div>
-      </a>
-    </div>
-
-    <a href="https://www.google.com/maps/dir/Khao+Kheow+Open+Zoo/Ban+Bang+Phra/Koh+Loi+Si+Racha/Space+Inspirium" target="_blank" class="map-open-btn">
-      🗺️ เปิด Google Maps เส้นทาง Day 2
-    </a>
+<!-- PROJECTS -->
+<section class="projects-section" style="background:var(--ocean); padding-top:0;">
+  <div class="projects-inner">
+    <div class="section-label">ผลงาน</div>
+    <h2 class="section-title">Portfolio</h2>
+    <div class="projects-grid" id="projectsList"></div>
   </div>
 </section>
 
 <!-- DIVIDER -->
-<div style="background:#1B4D6E; line-height:0;">
-<svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;">
-  <path d="M0,30 C360,0 1080,60 1440,30 L1440,60 L0,60 Z" fill="#FDFAF3"/>
-</svg>
+<div class="wave-divider" style="background:var(--ocean);">
+<svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C360,0 1080,60 1440,30 L1440,60 L0,60 Z" fill="#F5EFE0"/></svg>
 </div>
 
-<!-- ROUTE TABLE -->
-<section class="section route-section" style="background: var(--white);">
-  <div class="section-label">การเดินทาง</div>
-  <h2 class="section-title">ระยะทาง & เวลา Day 2</h2>
-
-  <div style="overflow-x:auto; border-radius:16px; border:1px solid var(--sand2);">
-  <table class="route-table">
-    <thead>
-      <tr>
-        <th>จาก</th>
-        <th></th>
-        <th>ถึง</th>
-        <th>ระยะทาง</th>
-        <th>เวลา</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Mojinei Villa</td>
-        <td class="arrow-icon">→</td>
-        <td>สวนสัตว์เขาเขียว</td>
-        <td><span class="dist-badge">~22 กม.</span></td>
-        <td><span class="time-badge">~30 นาที</span></td>
-      </tr>
-      <tr>
-        <td>สวนสัตว์เขาเขียว</td>
-        <td class="arrow-icon">→</td>
-        <td>อ่างเก็บน้ำบางพระ</td>
-        <td><span class="dist-badge">~9 กม.</span></td>
-        <td><span class="time-badge">~15 นาที</span></td>
-      </tr>
-      <tr>
-        <td>อ่างเก็บน้ำบางพระ</td>
-        <td class="arrow-icon">→</td>
-        <td>เกาะลอย ศรีราชา</td>
-        <td><span class="dist-badge">~17 กม.</span></td>
-        <td><span class="time-badge">~20 นาที</span></td>
-      </tr>
-      <tr>
-        <td>เกาะลอย ศรีราชา</td>
-        <td class="arrow-icon">→</td>
-        <td>Space Inspirium</td>
-        <td><span class="dist-badge">~8 กม.</span></td>
-        <td><span class="time-badge">~12 นาที</span></td>
-      </tr>
-      <tr>
-        <td>Space Inspirium</td>
-        <td class="arrow-icon">→</td>
-        <td>Mojinei Villa</td>
-        <td><span class="dist-badge">~28 กม.</span></td>
-        <td><span class="time-badge">~35 นาที</span></td>
-      </tr>
-    </tbody>
-  </table>
-  </div>
-  <p style="margin-top:0.8rem; font-size:0.78rem; color:var(--text3);">⚠️ ช่วงวันหยุดยาวการจราจรอาจหนาแน่น แนะนำบวกเพิ่ม 15–20 นาทีในทุกช่วง</p>
-</section>
-
-<!-- TIPS -->
-<div style="background:var(--white); line-height:0;">
-<svg viewBox="0 0 1440 40" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;">
-  <path d="M0,0 C480,40 960,0 1440,40 L1440,40 L0,40 Z" fill="var(--sand)"/>
-</svg>
-</div>
-
-<section class="section">
-  <div class="section-label">เตรียมตัว</div>
-  <h2 class="section-title">Tips & สิ่งที่ต้องรู้</h2>
-
-  <div class="tips-grid">
-    <div class="tip-card warn">
-      <div class="tip-icon">🚗</div>
-      <div class="tip-title">การจราจรช่วงวันหยุด</div>
-      <div class="tip-text">ช่วงวันหยุดยาวรถหนักมาก บวกเวลาเผื่อทุกเส้นทาง 15–20 นาที โดยเฉพาะขาออกจาก กทม.</div>
-    </div>
-
-    <div class="tip-card">
-      <div class="tip-icon">🐘</div>
-      <div class="tip-title">สวนสัตว์เขาเขียว</div>
-      <div class="tip-text">แนะนำเช่ารถกอล์ฟ เพราะพื้นที่กว้างมาก ถ้าเดินอาจใช้เวลา 5–7 ชั่วโมง</div>
-    </div>
-
-    <div class="tip-card gold">
-      <div class="tip-icon">🚀</div>
-      <div class="tip-title">Space Inspirium</div>
-      <div class="tip-text">ราคาถูกมาก ผู้ใหญ่ 50฿ เด็ก 20฿ ใช้เวลา 1–2 ชม. เหมาะสำหรับเด็กอย่างมาก</div>
-    </div>
-
-    <div class="tip-card">
-      <div class="tip-icon">💳</div>
-      <div class="tip-title">อาคารวาเรียม</div>
-      <div class="tip-text">รับเฉพาะเงินสด ควรเตรียมให้พร้อม ค่าเข้าชมคนไทย 80฿</div>
-    </div>
-
-    <div class="tip-card warn">
-      <div class="tip-icon">🌡️</div>
-      <div class="tip-title">อากาศเดือนเมษายน</div>
-      <div class="tip-text">ร้อนมาก 35–38°C เตรียมครีมกันแดด น้ำดื่ม และหมวก โดยเฉพาะช่วงที่สวนสัตว์</div>
-    </div>
-
-    <div class="tip-card gold">
-      <div class="tip-icon">🏊</div>
-      <div class="tip-title">Mojinei Pool Villa</div>
-      <div class="tip-text">สระน้ำเกลือ ทำความสะอาดเอง วิลล่าสะอาด minimalist ใกล้หาด ตรงปก</div>
-    </div>
-  </div>
+<!-- CONTACT -->
+<section class="section" style="padding-top:0;">
+  <div class="section-label">ติดต่อ</div>
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-grid" id="contactList"></div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <strong>บางแสน · ทริปครอบครัว</strong><br>
-  <span>24–25 เมษายน 2569</span>
+  <strong id="footerName">Portfolio</strong><br>
+  <span>เนื้อหาบนเว็บนี้อัปเดตผ่าน <a href="admin.html">หน้าจัดการเนื้อหา</a></span>
 </footer>
 
 <script>
-// Generate stars
 const starsEl = document.getElementById('stars');
 for (let i = 0; i < 80; i++) {
   const s = document.createElement('div');
@@ -1152,17 +552,112 @@ for (let i = 0; i < 80; i++) {
   starsEl.appendChild(s);
 }
 
-// Stagger timeline items on scroll
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.style.animationDelay = '0s', i * 80);
-      observer.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1 });
+function esc(str) {
+  const d = document.createElement('div');
+  d.textContent = str ?? '';
+  return d.innerHTML;
+}
 
-document.querySelectorAll('.tl-item').forEach(el => observer.observe(el));
+async function loadContent() {
+  const res = await fetch('content.json?_=' + Date.now());
+  const data = await res.json();
+  render(data);
+}
+
+function render(data) {
+  const p = data.profile || {};
+
+  document.getElementById('heroName').textContent = p.name || 'ไม่ระบุชื่อ';
+  document.getElementById('heroTagline').textContent = p.tagline || '';
+  document.getElementById('footerName').textContent = p.name || 'Portfolio';
+  document.title = (p.name ? p.name + ' · ' : '') + 'Portfolio';
+
+  const avatarEl = document.getElementById('heroAvatar');
+  if (p.avatar) {
+    avatarEl.innerHTML = `<img src="${esc(p.avatar)}" alt="${esc(p.name)}">`;
+  } else {
+    avatarEl.textContent = (p.name || '?').trim().charAt(0);
+  }
+
+  const pillsEl = document.getElementById('heroPills');
+  pillsEl.innerHTML = '';
+  if (p.title) pillsEl.innerHTML += `<span class="pill">💼 ${esc(p.title)}</span>`;
+  if (p.location) pillsEl.innerHTML += `<span class="pill">📍 ${esc(p.location)}</span>`;
+  (p.socials || []).forEach(s => {
+    pillsEl.innerHTML += `<a class="pill" href="${esc(s.url)}" target="_blank" rel="noopener">🔗 ${esc(s.label)}</a>`;
+  });
+
+  document.getElementById('aboutText').textContent = data.about || '';
+
+  const expEl = document.getElementById('experienceList');
+  expEl.innerHTML = (data.experience || []).map(e => `
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-time">${esc(e.period)}</div>
+        <div class="tl-title">${esc(e.role)}</div>
+        <div class="tl-org">${esc(e.org)}</div>
+        <div class="tl-note">${esc(e.description)}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const hobEl = document.getElementById('hobbiesList');
+  hobEl.innerHTML = (data.hobbies || []).map(h => `
+    <div class="hobby-card">
+      <div class="hobby-icon">${esc(h.icon) || '⭐'}</div>
+      <div class="hobby-title">${esc(h.title)}</div>
+      <div class="hobby-desc">${esc(h.description)}</div>
+    </div>
+  `).join('');
+
+  const projEl = document.getElementById('projectsList');
+  projEl.innerHTML = (data.projects || []).map(pr => {
+    const img = pr.image ? `<img class="project-image" src="${esc(pr.image)}" alt="${esc(pr.title)}" loading="lazy">` : '';
+    const tags = (pr.tags || []).map(t => `<span class="project-tag">${esc(t)}</span>`).join('');
+    const tag = pr.link ? 'a' : 'div';
+    const hrefAttr = pr.link ? `href="${esc(pr.link)}" target="_blank" rel="noopener"` : '';
+    return `
+      <${tag} class="project-card" ${hrefAttr}>
+        ${img}
+        <div class="project-body">
+          <div class="project-name">${esc(pr.title)}</div>
+          <div class="project-desc">${esc(pr.description)}</div>
+          <div class="project-tags">${tags}</div>
+        </div>
+      </${tag}>
+    `;
+  }).join('');
+
+  const contactEl = document.getElementById('contactList');
+  contactEl.innerHTML = '';
+  if (p.email) {
+    contactEl.innerHTML += `<a class="contact-card" href="mailto:${esc(p.email)}">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-label">อีเมล</div>
+      <div class="contact-value">${esc(p.email)}</div>
+    </a>`;
+  }
+  if (p.location) {
+    contactEl.innerHTML += `<div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <div class="contact-label">ที่อยู่</div>
+      <div class="contact-value">${esc(p.location)}</div>
+    </div>`;
+  }
+  (p.socials || []).forEach(s => {
+    contactEl.innerHTML += `<a class="contact-card" href="${esc(s.url)}" target="_blank" rel="noopener">
+      <div class="contact-icon">🔗</div>
+      <div class="contact-label">${esc(s.label)}</div>
+      <div class="contact-value">${esc(s.url)}</div>
+    </a>`;
+  });
+}
+
+loadContent().catch(err => {
+  document.getElementById('heroName').textContent = 'โหลดข้อมูลไม่สำเร็จ';
+  console.error(err);
+});
 </script>
 
 </body>
